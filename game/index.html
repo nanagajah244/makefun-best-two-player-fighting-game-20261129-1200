@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER DUEL — two lantern-spirits trade blows across a night market</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0618; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #game { display: block; background: #0a0618; image-rendering: auto; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="480" aria-label="Ember Duel: a two-player fighting game. Player 1 is Luma the paper-lantern spirit, player 2 is Kogane the brass-beetle brawler. First to win 2 rounds takes the duel."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite">Ember Duel — press 1 for versus, 2 for versus CPU.</p>
+<script>
+  // Fit the 1280x480 stage into the window, keeping its aspect.
+  function fit() {
+    const c = document.getElementById('game');
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 480);
+    c.style.width = Math.floor(1280 * s) + 'px';
+    c.style.height = Math.floor(480 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
